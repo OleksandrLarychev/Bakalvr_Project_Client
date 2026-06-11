@@ -1,0 +1,110 @@
+<form
+  class="contact-form"
+  data-testid="contact-form"
+  [formGroup]="form"
+  (ngSubmit)="onSubmit()"
+  novalidate
+>
+  <header class="contact-form__header">
+    <h2 class="contact-form__title">Напишіть нам</h2>
+    <p class="contact-form__subtitle">
+      Залиште заявку — менеджер відповість упродовж робочого дня.
+    </p>
+  </header>
+
+  @if (successMessage()) {
+    <div
+      class="contact-form__success"
+      data-testid="contact-form-success"
+      role="status"
+      aria-live="polite"
+    >
+      <span>{{ successMessage() }}</span>
+      <button
+        type="button"
+        class="contact-form__success-close"
+        aria-label="Закрити повідомлення"
+        (click)="dismissSuccess()"
+      >
+        ✕
+      </button>
+    </div>
+  }
+
+  <div class="contact-form__grid">
+    <label
+      class="contact-form__field"
+      [class.contact-form__field--invalid]="controlInvalid('name')"
+    >
+      <span class="contact-form__label">
+        Ім'я <span class="contact-form__required">*</span>
+      </span>
+      <input
+        type="text"
+        formControlName="name"
+        data-testid="contact-form-name"
+        class="contact-form__input"
+        autocomplete="name"
+        placeholder="Олена"
+      />
+      @if (controlInvalid('name')) {
+        <small class="contact-form__error" data-testid="contact-form-name-error">
+          Введіть ім'я (мінімум 2 символи).
+        </small>
+      }
+    </label>
+
+    <label
+      class="contact-form__field"
+      [class.contact-form__field--invalid]="controlInvalid('contact')"
+    >
+      <span class="contact-form__label">
+        Телефон або email <span class="contact-form__required">*</span>
+      </span>
+      <input
+        type="text"
+        formControlName="contact"
+        data-testid="contact-form-contact"
+        class="contact-form__input"
+        autocomplete="tel"
+        placeholder="+380 67 123 45 67 або hello@example.com"
+      />
+      @if (controlInvalid('contact')) {
+        <small class="contact-form__error" data-testid="contact-form-contact-error">
+          Вкажіть коректний телефон або email.
+        </small>
+      }
+    </label>
+
+    <label
+      class="contact-form__field contact-form__field--full"
+      [class.contact-form__field--invalid]="controlInvalid('message')"
+    >
+      <span class="contact-form__label">
+        Повідомлення <span class="contact-form__required">*</span>
+      </span>
+      <textarea
+        formControlName="message"
+        data-testid="contact-form-message"
+        class="contact-form__input contact-form__textarea"
+        rows="4"
+        placeholder="Опишіть, що потрібно надрукувати: тип, тираж, термін…"
+      ></textarea>
+      @if (controlInvalid('message')) {
+        <small class="contact-form__error" data-testid="contact-form-message-error">
+          Опишіть запит детальніше (мінімум 10 символів).
+        </small>
+      }
+    </label>
+  </div>
+
+  <div class="contact-form__actions">
+    <button
+      type="submit"
+      class="contact-form__submit"
+      data-testid="contact-form-submit"
+    >
+      Надіслати запит
+    </button>
+  </div>
+</form>

@@ -1,0 +1,174 @@
+@use 'sass:map';
+@use 'tokens' as t;
+
+// --- Responsive ------------------------------------------------------------
+@mixin media-up($bp) {
+    $value: null;
+    @if $bp == sm {
+        $value: t.$bp-sm;
+    } @else if $bp == md {
+        $value: t.$bp-md;
+    } @else if $bp == lg {
+        $value: t.$bp-lg;
+    } @else if $bp == xl {
+        $value: t.$bp-xl;
+    } @else if $bp == 2xl {
+        $value: t.$bp-2xl;
+    } @else {
+        $value: $bp;
+    }
+    @media (min-width: #{$value}) {
+        @content;
+    }
+}
+
+// --- Layout helpers --------------------------------------------------------
+@mixin container {
+    width: 100%;
+    max-width: t.$container-max;
+    margin-inline: auto;
+    padding-inline: t.$container-padding;
+}
+
+@mixin stack($gap: t.$space-4) {
+    display: flex;
+    flex-direction: column;
+    gap: $gap;
+}
+
+@mixin row($gap: t.$space-4) {
+    display: flex;
+    align-items: center;
+    gap: $gap;
+}
+
+@mixin grid-auto($min: 260px, $gap: t.$space-6) {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax($min, 1fr));
+    gap: $gap;
+}
+
+// --- Surface presets -------------------------------------------------------
+@mixin card-surface {
+    background: t.$color-surface;
+    border: 1px solid t.$color-border;
+    border-radius: t.$radius-lg;
+    box-shadow: t.$shadow-sm;
+    transition:
+        transform t.$transition-base,
+        box-shadow t.$transition-base,
+        border-color t.$transition-base;
+}
+
+@mixin card-hover {
+    &:hover {
+        transform: translateY(-2px);
+        box-shadow: t.$shadow-lg;
+        border-color: t.$brand-blue-100;
+    }
+}
+
+// --- Button presets --------------------------------------------------------
+@mixin button-base {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: t.$space-2;
+    padding: t.$space-3 t.$space-5;
+    font-family: inherit;
+    font-size: t.$font-size-sm;
+    font-weight: t.$font-weight-semibold;
+    line-height: 1;
+    border: 1px solid transparent;
+    border-radius: t.$radius-md;
+    cursor: pointer;
+    text-decoration: none;
+    transition:
+        transform t.$transition-fast,
+        box-shadow t.$transition-base,
+        background t.$transition-base,
+        color t.$transition-base,
+        border-color t.$transition-base;
+    user-select: none;
+
+    &:focus-visible {
+        outline: 2px solid t.$brand-blue;
+        outline-offset: 2px;
+    }
+
+    &:disabled {
+        opacity: 0.55;
+        cursor: not-allowed;
+    }
+
+    &:active:not(:disabled) {
+        transform: translateY(1px);
+    }
+}
+
+@mixin button-primary {
+    @include button-base;
+    background: t.$gradient-primary;
+    color: t.$color-text-inverse;
+    box-shadow: t.$shadow-brand;
+
+    &:hover:not(:disabled) {
+        box-shadow: t.$shadow-xl;
+        transform: translateY(-1px);
+    }
+}
+
+@mixin button-ghost {
+    @include button-base;
+    background: transparent;
+    color: t.$color-text;
+    border-color: t.$color-border;
+
+    &:hover:not(:disabled) {
+        border-color: t.$brand-blue;
+        color: t.$brand-blue;
+        background: t.$brand-blue-50;
+    }
+}
+
+@mixin button-danger {
+    @include button-base;
+    background: transparent;
+    color: t.$color-danger;
+    border-color: rgba(t.$color-danger, 0.3);
+
+    &:hover:not(:disabled) {
+        background: rgba(t.$color-danger, 0.08);
+        border-color: t.$color-danger;
+    }
+}
+
+// --- Typographic helpers ---------------------------------------------------
+@mixin gradient-text($gradient: t.$gradient-primary) {
+    background: $gradient;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+}
+
+@mixin clamp-lines($lines: 2) {
+    display: -webkit-box;
+    -webkit-line-clamp: $lines;
+    line-clamp: $lines;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+// --- Accessibility ---------------------------------------------------------
+@mixin visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}

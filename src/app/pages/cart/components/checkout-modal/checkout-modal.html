@@ -1,0 +1,32 @@
+<div
+  class="checkout-modal"
+  data-testid="checkout-modal"
+  role="presentation"
+  (click)="onBackdropClick()"
+>
+  <div
+    class="checkout-modal__dialog"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="checkout-modal-title"
+    (click)="onDialogClick($event)"
+  >
+    <div class="checkout-modal__icon" aria-hidden="true">✓</div>
+    <h2 id="checkout-modal-title" class="checkout-modal__title">Дякуємо! Замовлення прийнято.</h2>
+    <p class="checkout-modal__subtitle">
+      Менеджер зв'яжеться з вами найближчим часом для уточнення деталей.
+    </p>
+    <p class="checkout-modal__order" data-testid="checkout-modal-order">
+      Номер замовлення: <strong>{{ orderId }}</strong>
+    </p>
+    <button
+      type="button"
+      class="checkout-modal__confirm"
+      data-testid="checkout-modal-confirm"
+      (click)="onConfirm()"
+      autofocus
+    >
+      Зрозуміло
+    </button>
+  </div>
+</div>

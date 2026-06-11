@@ -1,0 +1,22 @@
+<figure class="map-placeholder" data-testid="map-placeholder" aria-label="Розташування магазину">
+    <div class="map-placeholder__canvas" aria-hidden="true">
+        <div class="map-placeholder__grid"></div>
+        <div class="map-placeholder__roads">
+            <span class="map-placeholder__road map-placeholder__road--h"></span>
+            <span class="map-placeholder__road map-placeholder__road--v"></span>
+            <span class="map-placeholder__road map-placeholder__road--diag"></span>
+        </div>
+        <div class="map-placeholder__pin">
+            <span class="map-placeholder__pin-dot">📍</span>
+            <span class="map-placeholder__pin-pulse"></span>
+        </div>
+    </div>
+    <figcaption class="map-placeholder__caption">
+        <strong class="map-placeholder__label" data-testid="map-placeholder-label">
+            {{ label() }}
+        </strong>
+        <span class="map-placeholder__address" data-testid="map-placeholder-address">
+            {{ address() }}
+        </span>
+    </figcaption>
+</figure>

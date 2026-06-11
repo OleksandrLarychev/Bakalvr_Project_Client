@@ -1,0 +1,84 @@
+@use '../../../../../styles/tokens' as t;
+@use '../../../../../styles/mixins' as m;
+
+:host {
+  display: contents;
+}
+
+.checkout-modal {
+  position: fixed;
+  inset: 0;
+  z-index: t.$z-modal;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: t.$space-4;
+  background: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(6px);
+  animation: checkout-modal-fade-in 200ms ease-out;
+
+  &__dialog {
+    @include m.stack(t.$space-4);
+    width: min(100%, 440px);
+    padding: t.$space-8 t.$space-6;
+    text-align: center;
+    background: t.$color-surface;
+    border-radius: t.$radius-xl;
+    box-shadow: t.$shadow-xl;
+    border: 1px solid t.$color-border;
+    align-items: center;
+    animation: checkout-modal-pop-in 240ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  &__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+    border-radius: t.$radius-full;
+    background: t.$gradient-cool;
+    color: t.$color-text-inverse;
+    font-size: t.$font-size-3xl;
+    box-shadow: t.$shadow-brand;
+  }
+
+  &__title {
+    margin: 0;
+    font-size: t.$font-size-xl;
+    font-weight: t.$font-weight-extrabold;
+    color: t.$color-text;
+  }
+
+  &__subtitle {
+    margin: 0;
+    color: t.$color-text-muted;
+    font-size: t.$font-size-sm;
+    line-height: t.$line-height-relaxed;
+    max-width: 36ch;
+  }
+
+  &__order {
+    margin: 0;
+    padding: t.$space-2 t.$space-4;
+    border-radius: t.$radius-md;
+    background: t.$brand-blue-50;
+    color: t.$brand-blue-700;
+    font-size: t.$font-size-sm;
+  }
+
+  &__confirm {
+    @include m.button-primary;
+    margin-top: t.$space-2;
+  }
+}
+
+@keyframes checkout-modal-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes checkout-modal-pop-in {
+  from { opacity: 0; transform: translateY(8px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}

@@ -1,0 +1,204 @@
+@use '../../../../styles/tokens' as t;
+@use '../../../../styles/mixins' as m;
+
+:host {
+  display: block;
+  position: sticky;
+  top: 0;
+  z-index: t.$z-sticky;
+}
+
+.site-header {
+  position: relative;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: saturate(160%) blur(14px);
+  border-bottom: 1px solid transparent;
+  transition: background t.$transition-base, box-shadow t.$transition-base, border-color t.$transition-base;
+
+  &--scrolled {
+    background: rgba(255, 255, 255, 0.94);
+    border-bottom-color: t.$color-border;
+    box-shadow: t.$shadow-sm;
+  }
+
+  &__inner {
+    @include m.container;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: t.$space-6;
+    padding-top: t.$space-4;
+    padding-bottom: t.$space-4;
+  }
+
+  &__brand {
+    display: inline-flex;
+    align-items: center;
+    gap: t.$space-3;
+    text-decoration: none;
+    color: inherit;
+    font-weight: t.$font-weight-extrabold;
+    font-size: t.$font-size-xl;
+    letter-spacing: -0.01em;
+  }
+
+  &__logo-mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: t.$radius-md;
+    background: t.$gradient-primary;
+    color: t.$color-text-inverse;
+    font-weight: t.$font-weight-extrabold;
+    box-shadow: t.$shadow-brand;
+  }
+
+  &__logo-text {
+    @include m.gradient-text(t.$gradient-primary);
+  }
+
+  &__nav {
+    display: none;
+
+    @include m.media-up(md) {
+      display: block;
+    }
+  }
+
+  &__nav-list {
+    display: flex;
+    align-items: center;
+    gap: t.$space-1;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__nav-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: t.$space-2;
+    padding: t.$space-2 t.$space-4;
+    border-radius: t.$radius-md;
+    color: t.$color-text;
+    font-weight: t.$font-weight-medium;
+    text-decoration: none;
+    transition: background t.$transition-base, color t.$transition-base;
+
+    &:hover {
+      background: t.$brand-blue-50;
+      color: t.$brand-blue;
+    }
+
+    &--active {
+      background: t.$brand-violet-50;
+      color: t.$brand-violet-600;
+    }
+  }
+
+  &__badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 1.4rem;
+    height: 1.4rem;
+    padding: 0 t.$space-1;
+    border-radius: t.$radius-full;
+    background: t.$gradient-warm;
+    color: t.$color-text-inverse;
+    font-size: t.$font-size-xs;
+    font-weight: t.$font-weight-bold;
+    box-shadow: t.$shadow-pink;
+  }
+
+  &__burger {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: 0;
+    background: t.$color-surface;
+    border: 1px solid t.$color-border;
+    border-radius: t.$radius-md;
+    cursor: pointer;
+    transition: border-color t.$transition-base, background t.$transition-base;
+
+    &:hover {
+      border-color: t.$brand-blue;
+    }
+
+    @include m.media-up(md) {
+      display: none;
+    }
+  }
+
+  &__burger-bar {
+    display: block;
+    width: 18px;
+    height: 2px;
+    background: t.$color-text;
+    border-radius: t.$radius-full;
+    transition: transform t.$transition-base, opacity t.$transition-base;
+  }
+
+  &--menu-open .site-header__burger-bar:nth-child(1) {
+    transform: translateY(6px) rotate(45deg);
+  }
+  &--menu-open .site-header__burger-bar:nth-child(2) {
+    opacity: 0;
+  }
+  &--menu-open .site-header__burger-bar:nth-child(3) {
+    transform: translateY(-6px) rotate(-45deg);
+  }
+
+  &__drawer {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: t.$color-surface;
+    border-bottom: 1px solid t.$color-border;
+    box-shadow: t.$shadow-md;
+    padding: t.$space-4 0;
+
+    @include m.media-up(md) {
+      display: none;
+    }
+  }
+
+  &__drawer-list {
+    @include m.container;
+    @include m.stack(t.$space-1);
+    list-style: none;
+    margin: 0;
+    padding-block: 0;
+  }
+
+  &__drawer-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: t.$space-3 t.$space-4;
+    border-radius: t.$radius-md;
+    text-decoration: none;
+    color: t.$color-text;
+    font-weight: t.$font-weight-medium;
+
+    &:hover {
+      background: t.$brand-blue-50;
+      color: t.$brand-blue;
+    }
+
+    &--active {
+      background: t.$brand-violet-50;
+      color: t.$brand-violet-600;
+    }
+  }
+}

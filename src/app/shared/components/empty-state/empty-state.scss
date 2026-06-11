@@ -1,0 +1,48 @@
+@use '../../../../styles/tokens' as t;
+@use '../../../../styles/mixins' as m;
+
+:host {
+    display: block;
+}
+
+.empty-state {
+    @include m.stack(t.$space-4);
+    align-items: center;
+    text-align: center;
+    padding: t.$space-12 t.$space-6;
+    background: t.$color-surface;
+    border: 1px dashed t.$color-border-strong;
+    border-radius: t.$radius-xl;
+    box-shadow: t.$shadow-xs;
+
+    &__icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 4rem;
+        height: 4rem;
+        border-radius: t.$radius-full;
+        background: t.$gradient-cool;
+        color: t.$color-text-inverse;
+        font-size: t.$font-size-3xl;
+        box-shadow: t.$shadow-brand;
+    }
+
+    &__title {
+        margin: 0;
+        font-size: t.$font-size-xl;
+        font-weight: t.$font-weight-bold;
+        color: t.$color-text;
+    }
+
+    &__subtitle {
+        margin: 0;
+        max-width: 48ch;
+        color: t.$color-text-muted;
+        line-height: t.$line-height-relaxed;
+    }
+
+    &__cta {
+        @include m.button-primary;
+    }
+}

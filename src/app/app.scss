@@ -1,0 +1,32 @@
+@use 'tokens' as t;
+@use 'mixins' as m;
+
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: t.$color-surface-alt;
+
+  &__main {
+    flex: 1 1 auto;
+    width: 100%;
+  }
+}
+
+.skip-link {
+  position: absolute;
+  left: t.$space-2;
+  top: -40px;
+  background: t.$brand-blue;
+  color: t.$color-text-inverse;
+  padding: t.$space-2 t.$space-4;
+  border-radius: t.$radius-md;
+  z-index: t.$z-modal;
+  transition: top t.$transition-base;
+
+  &:focus {
+    top: t.$space-2;
+    outline: 2px solid t.$brand-violet;
+    outline-offset: 2px;
+  }
+}

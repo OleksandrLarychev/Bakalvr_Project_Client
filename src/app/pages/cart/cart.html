@@ -1,0 +1,106 @@
+<section class="cart-page" data-page="cart" aria-labelledby="cart-title">
+  <div class="container cart-page__inner">
+    <header class="cart-page__header">
+      <p class="cart-page__eyebrow">Кошик</p>
+      <h1 id="cart-title" class="cart-page__title">Ваше замовлення</h1>
+      @if (!isEmpty()) {
+        <p class="cart-page__subtitle" data-testid="cart-subtitle">
+          У кошику {{ count() }} {{ itemNoun() }}
+        </p>
+      }
+    </header>
+
+    @if (isEmpty()) {
+      <app-empty-state
+        icon="🛒"
+        title="Кошик порожній"
+        subtitle="Перегляньте каталог і додайте товари, які вас зацікавили."
+        ctaLabel="До каталогу"
+        ctaRouterLink="/"
+        data-testid="cart-empty"
+      />
+    } @else {
+      <div class="cart-page__layout">
+        <ul class="cart-page__list" data-testid="cart-list">
+          @for (item of items(); track item.productId) {
+            <li class="cart-page__item">
+              <app-cart-row
+                [item]="item"
+                (increment)="onIncrement($event)"
+                (decrement)="onDecrement($event)"
+                (remove)="onRemove($event)"
+              />
+            </li>
+          }
+        </ul>
+
+        <aside class="cart-page__summary" data-testid="cart-summary" aria-label="Підсумок замовлення">
+          <h2 class="cart-page__summary-title">Підсумок</h2>
+          <dl class="cart-page__summary-rows">
+            <div class="cart-page__summary-row">
+              <dt>Позицій</dt>
+              <dd data-testid="cart-summary-count">{{ count() }}</dd>
+            </div>
+            <div class="cart-page__summary-row cart-page__summary-row--total">
+              <dt>До сплати</dt>
+              <dd data-testid="cart-summary-subtotal">{{ subtotalLabel() }}</dd>
+            </div>
+          </dl>
+
+          <form class="cart-page__checkout-form" [formGroup]="checkoutForm" (ngSubmit)="onCheckout()">
+            <div class="cart-page__contact-fields">
+              <label class="cart-page__field">
+                <span class="cart-page__field-label">Ім'я</span>
+                <input
+                  type="text"
+                  class="cart-page__input"
+                  formControlName="name"
+                  autocomplete="name"
+                  data-testid="cart-customer-name"
+                />
+                @if (submitted() && checkoutForm.controls.name.invalid) {
+                  <span class="cart-page__field-error">Вкажіть ваше ім'я</span>
+                }
+              </label>
+
+              <label class="cart-page__field">
+                <span class="cart-page__field-label">Номер телефону</span>
+                <input
+                  type="tel"
+                  class="cart-page__input"
+                  formControlName="phone"
+                  autocomplete="tel"
+                  data-testid="cart-customer-phone"
+                />
+                @if (submitted() && checkoutForm.controls.phone.invalid) {
+                  <span class="cart-page__field-error">Вкажіть номер для зв'язку</span>
+                }
+              </label>
+            </div>
+
+            <button
+              type="submit"
+              class="cart-page__checkout"
+              data-testid="cart-checkout"
+              [disabled]="isSubmitting()"
+            >
+              @if (isSubmitting()) {
+                Відправляємо...
+              } @else {
+                Оформити замовлення
+              }
+            </button>
+          </form>
+        </aside>
+      </div>
+    }
+  </div>
+
+  @if (checkoutOpen()) {
+    <app-checkout-modal
+      [orderId]="orderId()"
+      (confirm)="onCheckoutConfirm()"
+      (dismiss)="onCheckoutDismiss()"
+    />
+  }
+</section>

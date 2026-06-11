@@ -1,0 +1,20 @@
+<div class="empty-state" data-testid="empty-state" role="status">
+  <div class="empty-state__icon" aria-hidden="true">
+    <ng-content select="[empty-state-icon]">{{ icon() }}</ng-content>
+  </div>
+  <h2 class="empty-state__title">{{ title() }}</h2>
+    @if (subtitle()) {
+        <p class="empty-state__subtitle">{{ subtitle() }}</p>
+    }
+    @if (ctaLabel()) {
+        @if (ctaRouterLink()) {
+            <a class="empty-state__cta" [routerLink]="ctaRouterLink()" (click)="onCtaClick()">
+                {{ ctaLabel() }}
+            </a>
+        } @else {
+            <button type="button" class="empty-state__cta" (click)="onCtaClick()">
+                {{ ctaLabel() }}
+            </button>
+        }
+    }
+</div>

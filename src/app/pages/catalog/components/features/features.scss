@@ -1,0 +1,128 @@
+@use '../../../../../styles/tokens' as t;
+@use '../../../../../styles/mixins' as m;
+
+.catalog-features {
+    padding-block: t.$space-16;
+
+    &__header {
+        @include m.stack(t.$space-2);
+        margin-bottom: t.$space-10;
+        text-align: center;
+        align-items: center;
+    }
+
+    &__eyebrow {
+        margin: 0;
+        text-transform: uppercase;
+        letter-spacing: 0.16em;
+        font-size: t.$font-size-xs;
+        color: t.$brand-blue;
+        font-weight: t.$font-weight-bold;
+    }
+
+    &__title {
+        margin: 0;
+        max-width: 720px;
+        font-size: t.$font-size-3xl;
+
+        @include m.media-up(md) {
+            font-size: t.$font-size-4xl;
+        }
+    }
+
+    &__grid {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        gap: t.$space-5;
+        grid-template-columns: 1fr;
+
+        @include m.media-up(sm) {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        @include m.media-up(lg) {
+            grid-template-columns: repeat(4, 1fr);
+        }
+    }
+
+    &__card {
+        @include m.card-surface;
+        @include m.card-hover;
+        @include m.stack(t.$space-3);
+        padding: t.$space-6;
+        position: relative;
+        overflow: hidden;
+
+        &::before {
+            content: '';
+            position: absolute;
+            inset: 0 0 auto 0;
+            height: 4px;
+            background: t.$gradient-primary;
+            opacity: 0;
+            transition: opacity t.$transition-base;
+        }
+
+        &:hover::before {
+            opacity: 1;
+        }
+
+        &[data-accent='blue']::before {
+            background: linear-gradient(135deg, t.$brand-blue, t.$brand-cyan);
+        }
+        &[data-accent='violet']::before {
+            background: linear-gradient(135deg, t.$brand-violet, t.$brand-pink);
+        }
+        &[data-accent='orange']::before {
+            background: linear-gradient(135deg, t.$brand-orange, t.$brand-pink);
+        }
+        &[data-accent='pink']::before {
+            background: linear-gradient(135deg, t.$brand-pink, t.$brand-violet);
+        }
+        &[data-accent='cyan']::before {
+            background: linear-gradient(135deg, t.$brand-cyan, t.$brand-blue);
+        }
+    }
+
+    &__icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 48px;
+        height: 48px;
+        font-size: 1.5rem;
+        border-radius: t.$radius-md;
+        background: t.$brand-blue-50;
+
+        .catalog-features__card[data-accent='blue'] & {
+            background: t.$brand-blue-50;
+        }
+        .catalog-features__card[data-accent='violet'] & {
+            background: t.$brand-violet-50;
+        }
+        .catalog-features__card[data-accent='orange'] & {
+            background: t.$brand-orange-50;
+        }
+        .catalog-features__card[data-accent='pink'] & {
+            background: t.$brand-pink-50;
+        }
+        .catalog-features__card[data-accent='cyan'] & {
+            background: t.$brand-cyan-50;
+        }
+    }
+
+    &__card-title {
+        margin: 0;
+        font-size: t.$font-size-lg;
+        color: t.$color-text;
+    }
+
+    &__card-text {
+        margin: 0;
+        color: t.$color-text-muted;
+        font-size: t.$font-size-sm;
+        line-height: t.$line-height-relaxed;
+    }
+}

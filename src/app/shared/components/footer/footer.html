@@ -1,0 +1,45 @@
+<footer class="site-footer" data-testid="site-footer">
+    <div class="site-footer__inner container">
+        <div class="site-footer__brand">
+            <a class="site-footer__brand-row" routerLink="/">
+                <span class="site-footer__logo-mark" aria-hidden="true">P</span>
+                <span class="site-footer__logo-text">Polygraphy Shop</span>
+            </a>
+            <p class="site-footer__tagline">
+                Якісна поліграфія для вашого бізнесу: від візитки до повноколірної упаковки.
+            </p>
+        </div>
+
+        @for (column of columns; track column.title) {
+        <nav class="site-footer__column" [attr.aria-label]="column.title">
+            <h3 class="site-footer__column-title">{{ column.title }}</h3>
+            <ul class="site-footer__list">
+                @for (link of column.links; track link.label + link.path) {
+                <li>
+                    <a class="site-footer__link" [routerLink]="link.path">{{ link.label }}</a>
+                </li>
+                }
+            </ul>
+        </nav>
+        }
+
+        <div class="site-footer__column site-footer__contact">
+            <h3 class="site-footer__column-title">Контакти</h3>
+            <ul class="site-footer__list">
+                <li>
+                    <a class="site-footer__link" [attr.href]="'tel:' + contact.phone">{{ contact.phone }}</a>
+                </li>
+                <li>
+                    <a class="site-footer__link" [attr.href]="'mailto:' + contact.email">{{ contact.email }}</a>
+                </li>
+                <li class="site-footer__plain">{{ contact.address }}</li>
+                <li class="site-footer__plain">{{ contact.hours }}</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="site-footer__bottom container">
+        <p class="site-footer__copy">© {{ year }} Polygraphy Shop. Усі права захищені.</p>
+        <p class="site-footer__credit">Зроблено з турботою у Києві.</p>
+    </div>
+</footer>

@@ -1,0 +1,26 @@
+<div class="category-filter" role="tablist" aria-label="Категорії товарів" data-testid="category-filter">
+    <button
+        type="button"
+        role="tab"
+        class="category-filter__chip"
+        [class.category-filter__chip--active]="selected() === 'all'"
+        [attr.aria-selected]="selected() === 'all'"
+        data-testid="category-chip-all"
+        (click)="select('all')"
+    >
+        Усі
+    </button>
+    @for (category of categories(); track category) {
+    <button
+        type="button"
+        role="tab"
+        class="category-filter__chip"
+        [class.category-filter__chip--active]="selected() === category"
+        [attr.aria-selected]="selected() === category"
+        [attr.data-testid]="'category-chip-' + category"
+        (click)="select(category)"
+    >
+        {{ category }}
+    </button>
+    }
+</div>

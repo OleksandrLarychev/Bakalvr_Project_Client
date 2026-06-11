@@ -1,0 +1,45 @@
+<article class="product-card" data-testid="product-card">
+  <div class="product-card__media">
+    @if (imageUrl(); as src) {
+      <img
+        class="product-card__image"
+        [src]="src"
+        [alt]="product.title"
+        loading="lazy"
+        decoding="async"
+      />
+    } @else {
+      <div class="product-card__placeholder" aria-hidden="true">
+        <span class="product-card__placeholder-mark">{{ product.title.charAt(0) }}</span>
+      </div>
+    }
+    <span class="product-card__category" data-testid="product-card-category">{{ product.category }}</span>
+  </div>
+
+  <div class="product-card__body">
+    <h3 class="product-card__title" data-testid="product-card-title">{{ product.title }}</h3>
+    <p class="product-card__description" data-testid="product-card-description">
+      {{ product.description }}
+    </p>
+
+    @if (options().length > 0) {
+      <ul class="product-card__options" aria-label="Опції">
+        @for (option of options(); track option) {
+          <li class="product-card__option">{{ option }}</li>
+        }
+      </ul>
+    }
+  </div>
+
+  <div class="product-card__footer">
+    <span class="product-card__price" data-testid="product-card-price">{{ priceLabel() }}</span>
+    <button
+      type="button"
+      class="product-card__add"
+      data-testid="product-card-add"
+      (click)="onAdd()"
+    >
+      Додати в кошик
+    </button>
+  </div>
+</article>

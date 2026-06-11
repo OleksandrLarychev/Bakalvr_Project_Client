@@ -1,0 +1,46 @@
+<section class="contacts-page" data-page="contacts" aria-labelledby="contacts-title">
+  <div class="container contacts-page__inner">
+    <header class="contacts-page__header">
+      <p class="contacts-page__eyebrow">Контакти</p>
+      <h1 id="contacts-title" class="contacts-page__title">На зв'язку — щодня</h1>
+      <p class="contacts-page__subtitle">
+        Зателефонуйте, напишіть, або залиште заявку — і ми порадимо найшвидший
+        спосіб надрукувати ваш проєкт.
+      </p>
+    </header>
+
+    <div class="contacts-page__top">
+      <aside
+        class="contacts-page__info"
+        data-testid="contacts-info"
+        aria-labelledby="contacts-info-title"
+      >
+        <h2 id="contacts-info-title" class="contacts-page__info-title">Як з нами зв'язатися</h2>
+        <ul class="contacts-page__details" data-testid="contacts-info-details">
+          @for (detail of details; track detail.label) {
+            <li class="contacts-page__detail" data-testid="contacts-info-row">
+              <span class="contacts-page__detail-icon" aria-hidden="true">{{ detail.icon }}</span>
+              <div class="contacts-page__detail-body">
+                <span class="contacts-page__detail-label">{{ detail.label }}</span>
+                @if (detail.href) {
+                  <a
+                    class="contacts-page__detail-value contacts-page__detail-value--link"
+                    [href]="detail.href"
+                  >{{ detail.value }}</a>
+                } @else {
+                  <span class="contacts-page__detail-value">{{ detail.value }}</span>
+                }
+              </div>
+            </li>
+          }
+        </ul>
+
+        <app-map-placeholder class="contacts-page__map" [address]="address" />
+      </aside>
+
+      <app-contact-form class="contacts-page__form"/>
+    </div>
+
+    <app-how-we-work class="contacts-page__how" />
+  </div>
+</section>

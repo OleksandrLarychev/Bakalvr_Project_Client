@@ -1,0 +1,18 @@
+<section class="catalog-features" data-testid="catalog-features" aria-label="Переваги">
+  <div class="container">
+    <header class="catalog-features__header">
+      <p class="catalog-features__eyebrow">Чому обирають нас</p>
+      <h2 class="catalog-features__title">Все, що потрібно для якісного друку</h2>
+    </header>
+
+    <ul class="catalog-features__grid">
+      @for (feature of features; track feature.title) {
+        <li class="catalog-features__card" [attr.data-accent]="feature.accent">
+          <span class="catalog-features__icon" aria-hidden="true">{{ feature.icon }}</span>
+          <h3 class="catalog-features__card-title">{{ feature.title }}</h3>
+          <p class="catalog-features__card-text">{{ feature.text }}</p>
+        </li>
+      }
+    </ul>
+  </div>
+</section>

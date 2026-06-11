@@ -1,0 +1,73 @@
+@use 'tokens' as t;
+@use 'mixins' as m;
+
+html {
+  font-family: t.$font-family-sans;
+  font-size: 16px;
+  line-height: t.$line-height-normal;
+  color: t.$color-text;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-size: t.$font-size-base;
+  font-weight: t.$font-weight-regular;
+  background: t.$color-surface-alt;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: t.$font-family-sans;
+  font-weight: t.$font-weight-bold;
+  line-height: t.$line-height-tight;
+  letter-spacing: -0.01em;
+  color: t.$color-text;
+  margin: 0;
+}
+
+h1 {
+  font-size: t.$font-size-4xl;
+  font-weight: t.$font-weight-extrabold;
+  letter-spacing: -0.02em;
+
+  @include m.media-up(md) { font-size: t.$font-size-5xl; }
+  @include m.media-up(lg) { font-size: t.$font-size-6xl; }
+}
+
+h2 {
+  font-size: t.$font-size-3xl;
+  @include m.media-up(md) { font-size: t.$font-size-4xl; }
+}
+
+h3 { font-size: t.$font-size-2xl; }
+h4 { font-size: t.$font-size-xl; }
+h5 { font-size: t.$font-size-lg; }
+h6 { font-size: t.$font-size-base; }
+
+p {
+  margin: 0;
+  line-height: t.$line-height-relaxed;
+  color: t.$color-text;
+}
+
+a {
+  color: t.$brand-blue;
+  text-decoration: none;
+  transition: color t.$transition-fast;
+
+  &:hover { color: t.$brand-blue-600; }
+  &:focus-visible {
+    outline: 2px solid t.$brand-blue;
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+}
+
+small { font-size: t.$font-size-sm; color: t.$color-text-muted; }
+
+strong, b { font-weight: t.$font-weight-semibold; }
+
+.text-muted { color: t.$color-text-muted; }
+
+.gradient-text { @include m.gradient-text(); }

@@ -1,0 +1,72 @@
+<header
+  class="site-header"
+  [ngClass]="{ 'site-header--scrolled': scrolled(), 'site-header--menu-open': menuOpen() }"
+  data-testid="site-header"
+>
+  <div class="site-header__inner container">
+    <a class="site-header__brand" routerLink="/" (click)="closeMenu()">
+      <span class="site-header__logo-mark" aria-hidden="true">P</span>
+      <span class="site-header__logo-text">Polygraphy Shop</span>
+    </a>
+
+    <nav class="site-header__nav" aria-label="Основна навігація">
+      <ul class="site-header__nav-list">
+        @for (link of links; track link.path) {
+          <li class="site-header__nav-item">
+            <a
+              class="site-header__nav-link"
+              [routerLink]="link.path"
+              routerLinkActive="site-header__nav-link--active"
+              [routerLinkActiveOptions]="{ exact: !!link.exact }"
+              (click)="closeMenu()"
+            >
+              {{ link.label }}
+              <!-- @if (link.path === '/cart' && cart.count() > 0) {
+                <span class="site-header__badge" data-testid="cart-badge">{{ cart.count() }}</span>
+              } -->
+            </a>
+          </li>
+        }
+      </ul>
+    </nav>
+
+    <button
+      type="button"
+      class="site-header__burger"
+      [attr.aria-expanded]="menuOpen()"
+      aria-label="Меню"
+      aria-controls="mobile-drawer"
+      (click)="toggleMenu()"
+    >
+      <span class="site-header__burger-bar" aria-hidden="true"></span>
+      <span class="site-header__burger-bar" aria-hidden="true"></span>
+      <span class="site-header__burger-bar" aria-hidden="true"></span>
+    </button>
+  </div>
+
+  <div
+    id="mobile-drawer"
+    class="site-header__drawer"
+    [hidden]="!menuOpen()"
+    aria-label="Мобільне меню"
+  >
+    <ul class="site-header__drawer-list">
+      @for (link of links; track link.path) {
+        <li>
+          <a
+            class="site-header__drawer-link"
+            [routerLink]="link.path"
+            routerLinkActive="site-header__drawer-link--active"
+            [routerLinkActiveOptions]="{ exact: !!link.exact }"
+            (click)="closeMenu()"
+          >
+            {{ link.label }}
+            <!-- @if (link.path === '/cart' && cart.count() > 0) {
+              <span class="site-header__badge">{{ cart.count() }}</span>
+            } -->
+          </a>
+        </li>
+      }
+    </ul>
+  </div>
+</header>

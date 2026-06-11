@@ -1,0 +1,123 @@
+@use '../../../../../styles/tokens' as t;
+@use '../../../../../styles/mixins' as m;
+
+:host {
+  display: block;
+}
+
+.map-placeholder {
+  margin: 0;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  border-radius: t.$radius-xl;
+  overflow: hidden;
+  box-shadow: t.$shadow-md;
+  border: 1px solid t.$color-border;
+  background: t.$color-surface;
+
+  &__canvas {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    background: t.$gradient-cool;
+    overflow: hidden;
+  }
+
+  &__grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.18) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.18) 1px, transparent 1px);
+    background-size: 36px 36px;
+    opacity: 0.7;
+  }
+
+  &__roads {
+    position: absolute;
+    inset: 0;
+  }
+
+  &__road {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.45);
+    border-radius: t.$radius-full;
+
+    &--h {
+      top: 62%;
+      left: 0;
+      right: 0;
+      height: 6px;
+    }
+
+    &--v {
+      top: 0;
+      bottom: 0;
+      left: 32%;
+      width: 6px;
+    }
+
+    &--diag {
+      top: 10%;
+      left: -10%;
+      width: 140%;
+      height: 4px;
+      transform: rotate(18deg);
+      transform-origin: left center;
+      background: rgba(255, 255, 255, 0.3);
+    }
+  }
+
+  &__pin {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  &__pin-dot {
+    font-size: 2.25rem;
+    line-height: 1;
+    filter: drop-shadow(0 6px 12px rgba(15, 23, 42, 0.25));
+    animation: map-placeholder-bob 2.4s ease-in-out infinite;
+  }
+
+  &__pin-pulse {
+    margin-top: -4px;
+    width: 18px;
+    height: 6px;
+    border-radius: t.$radius-full;
+    background: rgba(15, 23, 42, 0.25);
+    filter: blur(1px);
+    animation: map-placeholder-pulse 2.4s ease-in-out infinite;
+  }
+
+  &__caption {
+    @include m.stack(t.$space-1);
+    padding: t.$space-4 t.$space-5;
+    background: t.$color-surface;
+  }
+
+  &__label {
+    font-size: t.$font-size-base;
+    font-weight: t.$font-weight-bold;
+    color: t.$color-text;
+  }
+
+  &__address {
+    font-size: t.$font-size-sm;
+    color: t.$color-text-muted;
+  }
+}
+
+@keyframes map-placeholder-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes map-placeholder-pulse {
+  0%, 100% { transform: scale(1); opacity: 0.6; }
+  50% { transform: scale(1.4); opacity: 0.3; }
+}

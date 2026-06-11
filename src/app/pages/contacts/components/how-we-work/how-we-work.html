@@ -1,0 +1,28 @@
+<section
+  class="how-we-work"
+  data-testid="how-we-work"
+  aria-labelledby="how-we-work-title"
+>
+  <header class="how-we-work__header">
+    <p class="how-we-work__eyebrow">Як ми працюємо</p>
+    <h2 id="how-we-work-title" class="how-we-work__title">Від ідеї до готового тиражу</h2>
+    <p class="how-we-work__subtitle">
+      Чотири простих кроки — і ваш матеріал у руках.
+    </p>
+  </header>
+
+  <ol class="how-we-work__steps" data-testid="how-we-work-steps">
+    @for (step of steps; track step.number) {
+      <li class="how-we-work__step" data-testid="how-we-work-step">
+        <div class="how-we-work__bubble" aria-hidden="true">
+          <span class="how-we-work__icon">{{ step.icon }}</span>
+        </div>
+        <div class="how-we-work__body">
+          <span class="how-we-work__number">{{ step.number }}</span>
+          <h3 class="how-we-work__step-title">{{ step.title }}</h3>
+          <p class="how-we-work__step-description">{{ step.description }}</p>
+        </div>
+      </li>
+    }
+  </ol>
+</section>

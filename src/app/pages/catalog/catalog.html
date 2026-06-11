@@ -1,0 +1,66 @@
+<div class="catalog-page" data-page="catalog">
+  <app-hero />
+  <app-features />
+
+  <section id="products" class="catalog-products" aria-label="Каталог товарів">
+    <div class="container catalog-products__inner">
+      <header class="catalog-products__header">
+        <div class="catalog-products__heading">
+          <p class="catalog-products__eyebrow">Каталог</p>
+          <h2 class="catalog-products__title">Послуги та продукти</h2>
+          <p class="catalog-products__subtitle">
+            {{ filteredProducts().length }} з {{ totalCount() }} позицій
+          </p>
+        </div>
+        <label class="catalog-products__search" for="catalog-search">
+          <span class="catalog-products__search-icon" aria-hidden="true">🔍</span>
+          <input
+            id="catalog-search"
+            type="search"
+            class="catalog-products__search-input"
+            placeholder="Пошук за назвою або описом…"
+            autocomplete="off"
+            data-testid="catalog-search"
+            [value]="query()"
+            (input)="onQueryInput($any($event.target).value)"
+          />
+        </label>
+      </header>
+
+      <app-category-filter
+        [categories]="categories"
+        [selected]="selectedCategory()"
+        (selectedChange)="onCategoryChange($event)"
+      />
+
+      @if (hasResults()) {
+        <ul class="catalog-products__grid" data-testid="catalog-grid">
+          @for (product of filteredProducts(); track product.id) {
+            <li class="catalog-products__item">
+              <app-product-card
+                [product]="product"
+                (addToCart)="onAddToCart($event)"
+              />
+            </li>
+          }
+        </ul>
+      } @else {
+        <app-empty-state
+          icon="🔍"
+          title="Нічого не знайдено"
+          subtitle="Спробуйте змінити запит або скинути фільтри."
+          ctaLabel="Скинути фільтри"
+          (ctaClick)="resetFilters()"
+          data-testid="catalog-empty"
+        />
+      }
+    </div>
+  </section>
+
+  @if (toastMessage(); as message) {
+    <div class="catalog-toast" role="status" aria-live="polite" data-testid="catalog-toast">
+      <span class="catalog-toast__icon" aria-hidden="true">✓</span>
+      <span class="catalog-toast__text">{{ message }}</span>
+    </div>
+  }
+</div>
